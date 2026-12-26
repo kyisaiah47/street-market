@@ -1,5 +1,7 @@
 # Street Market
 
+[Watch the 78-second demo on YouTube](https://youtu.be/o64QhjUgOGY) · [Devpost entry](https://devpost.com/software/curbplan)
+
 A market square, minutes before the opening bell. Stalls stand in the wrong places. Drag one onto someone else's spot and the owner argues back: every stall is its own website with its own AI agent, and you have to make it a deal it will take.
 
 Then do it for real: paste your own stallholders' messages, draw your own pitches, and get a plan with the fewest moves, a reason for each, and a message to send to every stall that moves.
