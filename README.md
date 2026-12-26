@@ -37,7 +37,7 @@ The default model is `google/gemma-4-26b-a4b-it` on Cloudflare Workers AI, insid
 | The $1 stop | With the limit set to one cent and 30 requests at once, twice, it stopped below the limit. With a wrong key, the labelled lines took over |
 | Planner against a separate search of all 720 layouts | Same answer 40 times of 40, on new random markets each time you open the check page, solvable or not |
 | Doing nothing | Loses: four stalls cannot open |
-| Tests | 27, run with `npm test` |
+| Tests | 28, run with `npm test` |
 
 No real phone has been tested yet: phone checks used a phone-sized browser window. Safari's engine was checked for the first swap and the planner.
 
