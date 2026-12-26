@@ -1,0 +1,13 @@
+// The eight sample stalls: what everyone may know. Prices, grudges and limits are not here; they live only on each stall's own server.
+export const STALLS = {
+  ice:    { colour: "#c2185b", net: "tillys_ice_cream", name: "Tilly's Ice Cream", short: "Ice cream", good: "ice cream", needs: ["plug"], owner: "Tilly", note: ["Freezer", "needs a plug.", "Quick, it's melting!"], voice: "tiny, furious and fast; panics out loud about melting" },
+  fish:   { colour: "#1f4fa3", net: "harbour_fish", name: "Harbour Fish", short: "Fish", good: "fresh fish", needs: ["tap"], owner: "Bram", note: ["Ice to rinse. I", "need the tap.", "Smell that? Exactly."], voice: "a huge blunt fishmonger; short sentences, loves to haggle, never hurries" },
+  veg:    { colour: "#3f7a2c", net: "market_garden", name: "Market Garden", short: "Vegetables", good: "vegetables", needs: [], owner: "Wren", note: ["Happy", "anywhere.", "But moving is hard work."], voice: "slow, sly and sweet; sounds helpless and gets what they want" },
+  coffee: { colour: "#5a2d16", net: "slow_coffee", name: "Slow Coffee", short: "Coffee", good: "coffee", needs: ["plug"], owner: "Kit", note: ["Late! Machine", "needs a plug.", "No plug, no coffee."], voice: "has drunk far too much of their own coffee; talks in bursts" },
+  pizza:  { colour: "#b8322a", net: "ember_pizza_van", name: "Ember Pizza Van", short: "Pizza van", good: "wood-fired pizza", needs: ["wide"], owner: "Nino", note: ["The van only fits", "a wide spot.", "Oven is already hot."], voice: "a proud show-off; treats every pound as an insult or a triumph" },
+  bread:  { colour: "#8a5a1c", net: "crumb_bakery", name: "Crumb Bakery", short: "Bread", good: "bread", needs: [], owner: "Odd", note: ["Moved", "three times", "this month. Not again."], voice: "a grumpy baker up since two; has been moved too often and says so" },
+  flower: { colour: "#7a3b8f", net: "hana_flowers", name: "Hana Flowers", short: "Flowers", good: "cut flowers", needs: ["shade"], owner: "Hana", note: ["Petals burn.", "Shade till we close,", "please."], voice: "icily polite; the more polite, the more dangerous" },
+  cheese: { colour: "#8a6a00", net: "fold_cheese", name: "Fold Cheese", short: "Cheese", good: "soft cheese", needs: [], owner: "Odile", note: ["I will not stand", "just anywhere.", "Do not ask why."], voice: "a haughty snob; thinks the square is lucky to have them" },
+};
+export const START = { bread: "plug", pizza: "gate", veg: "tap", cheese: "top", ice: "mid", fish: "bl", flower: "br" }; // Slow Coffee turns up late
+export const LATE = "coffee", FIRST = "ice", ORDER = ["ice", "fish", "flower", "coffee"];

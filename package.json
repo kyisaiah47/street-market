@@ -1,0 +1,15 @@
+{
+  "name": "street-market",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs tests/plan.test.mjs tests/planner-tool.test.mjs tests/claude.test.mjs",
+    "build": "node scripts/build.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0"
+  }
+}

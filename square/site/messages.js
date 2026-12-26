@@ -1,0 +1,10 @@
+// The message viewer: what left this page, which website answered, and what came back.
+import { STALLS } from "./core/stalls.js";
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), box = document.getElementById("letters"), open = new Set();
+const MODE = { live: "Live AI", recorded: "Recorded AI", app: "Written by the app" };
+export function drawLetters(talk) {
+  const a = talk.letters; if (!a.length) { box.innerHTML = "<p style='padding:12px 0'>Nothing yet. Drag a stall and its owner will start talking.</p>"; return; }
+  box.innerHTML = [...a].reverse().map(l => { const s = l.got?.slips, slip = s?.slip; return `<details data-n="${l.n}" ${open.has(l.n) ? "open" : ""}><summary><b>${esc(STALLS[l.id].name)}</b><q>${l.error ? `<span class="bad">No answer: ${esc(l.error)}</span>` : l.problem && l.mode !== "app" ? `<span class="bad">Caught and asked again: ${esc(l.problem)}</span>` : esc(l.shown || l.got?.text || "…")}</q><span>${l.problem && l.mode !== "app" ? "Not shown" : MODE[l.mode] || ""}${l.ms ? ` · ${(l.ms / 1000).toFixed(1)} s` : ""}</span></summary>
+<h3>Sent to <a href="${esc(talk.site(l.id))}/" target="_blank" rel="noopener">${esc(l.to)}</a></h3><pre>${esc(l.sent.text || "(The AI was off. The page asked the stall's own server directly.)")}</pre>${l.sent.offer ? `<h3>Offer sent next to the words</h3><pre>${esc(JSON.stringify(l.sent.offer))}</pre>` : ""}<h3>Came back</h3><pre>${esc(l.got?.text || l.error || "(No AI words. The line shown was " + (l.mode === "recorded" ? "recorded earlier" : "written by the app") + ".)")}</pre>${s ? `<h3>Moves its own server allowed</h3><pre>${esc((s.moves || []).map(m => m.id + ": " + m.means).join("\n"))}</pre>` : ""}${slip && l.signed != null ? `<h3>Handshake: ${l.signed ? "signature checked, it is real" : "signature is wrong, thrown away"}</h3><pre>${esc(JSON.stringify(slip))}</pre>` : ""}</details>`; }).join("");
+}
+box.addEventListener("toggle", e => { const n = +e.target.dataset?.n; if (n) e.target.open ? open.add(n) : open.delete(n); }, true);

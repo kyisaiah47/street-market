@@ -1,0 +1,123 @@
+{
+ "ice": {
+  "purse": 14,
+  "perWalk": 1,
+  "hassle": 4,
+  "greed": 5,
+  "patience": 3,
+  "near": {
+   "coffee": 2
+  },
+  "wants": {
+   "hands": 3
+  },
+  "gives": [
+   "cone"
+  ]
+ },
+ "fish": {
+  "purse": 14,
+  "perWalk": 1,
+  "hassle": 4,
+  "greed": 5,
+  "patience": 3,
+  "near": {},
+  "wants": {
+   "hands": 3,
+   "cone": 1
+  },
+  "gives": [
+   "crate"
+  ]
+ },
+ "veg": {
+  "purse": 14,
+  "perWalk": 1,
+  "hassle": 4,
+  "greed": 5,
+  "patience": 3,
+  "near": {
+   "cheese": 2
+  },
+  "wants": {
+   "hands": 4
+  },
+  "gives": []
+ },
+ "coffee": {
+  "purse": 14,
+  "perWalk": 1,
+  "hassle": 4,
+  "greed": 5,
+  "patience": 3,
+  "near": {
+   "bread": 2
+  },
+  "wants": {
+   "sign": 3
+  },
+  "gives": []
+ },
+ "pizza": {
+  "purse": 14,
+  "perWalk": 1,
+  "hassle": 4,
+  "greed": 5,
+  "patience": 3,
+  "near": {
+   "bread": 2
+  },
+  "wants": {
+   "sign": 4,
+   "hands": 2
+  },
+  "gives": []
+ },
+ "bread": {
+  "purse": 14,
+  "perWalk": 1,
+  "hassle": 4,
+  "greed": 5,
+  "patience": 3,
+  "near": {
+   "coffee": 2
+  },
+  "wants": {
+   "hands": 3,
+   "cone": 1
+  },
+  "gives": [
+   "breakfast"
+  ]
+ },
+ "flower": {
+  "purse": 14,
+  "perWalk": 1,
+  "hassle": 4,
+  "greed": 5,
+  "patience": 3,
+  "near": {
+   "fish": -4,
+   "coffee": 2
+  },
+  "wants": {
+   "sign": 3
+  },
+  "gives": []
+ },
+ "cheese": {
+  "purse": 14,
+  "perWalk": 1,
+  "hassle": 4,
+  "greed": 5,
+  "patience": 3,
+  "near": {
+   "fish": -50
+  },
+  "wants": {
+   "sign": 4,
+   "hands": 2
+  },
+  "gives": []
+ }
+}

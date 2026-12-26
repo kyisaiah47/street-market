@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Street Market</title>
+<meta name="description" content="Eight market stalls, each on its own website with its own AI agent, haggle over who stands where. Drag them, settle the deals, and open on time.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><path fill='%23d9434b' d='M0 1h9v5H0z'/><path fill='%23fff6e2' d='M3 1h3v5H3z'/></svg>">
+<link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="style.css"><link rel="agent-manifest" href="agent-manifest.json"></head><body>
+<canvas id="c" tabindex="0" role="application" aria-label="A town square with market stalls. Arrow keys choose a stall, Enter picks it up, arrow keys choose a spot, Enter drops it."></canvas>
+<header class="paper"><h1>Street market</h1><svg viewBox="0 0 220 16" aria-hidden="true"><path d="M4 9Q90 1 214 5M40 14Q120 7 196 10"/></svg></header>
+<div id="clock" class="paper" role="timer"></div>
+<div id="till" class="paper" hidden></div>
+<div id="bubble" aria-live="polite" hidden><span></span><small hidden></small></div>
+<div id="note" class="paper off"><i></i><h2></h2><p></p><p></p></div>
+<svg id="hand" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 34 12 14c-2-5 5-8 8-3l8 15 2-1c2-5 8-4 9 0 3-3 8-2 9 2 4-2 8 0 9 5l3 13c1 6-2 11-7 14l-9 4c-5 2-10 1-14-2L13 48c-5-4-1-10 4-8l7 3z"/></svg>
+<p id="tip" class="paper" role="status" hidden></p>
+<div id="tools"><span id="ai">Calling the stalls…</span><button id="wire" aria-controls="post">Messages <b>0</b></button><button id="own">Plan your own<span> market</span></button><button id="hush" aria-pressed="false">Sound on</button></div>
+<div id="day"><b>7:00</b><div id="track"><span></span><button id="sun" role="slider" aria-label="Look ahead: time of day" aria-valuemin="7" aria-valuemax="13"><svg viewBox="0 0 60 60"><g stroke="#f5a300" stroke-width="4" stroke-linecap="round"><path d="M30 3v7M30 50v7M3 30h7M50 30h7M11 11l5 5M44 44l5 5M11 49l5-5M44 16l5-5"/></g><circle cx="30" cy="30" r="15" fill="#f9a800"/></svg></button></div><b>13:00</b></div>
+<section id="card" class="sheet" aria-live="polite" hidden></section>
+<section id="end" class="sheet" hidden></section>
+<dialog id="post"><div class="bar"><h2>What the stalls really said</h2><button data-close>Close</button></div>
+<p>Every stall is a separate website with its own agent. Messages marked Live AI went through the contest's official browser runtime. When the AI is off, the page asks the stall's own server directly, and the entry says so. Nothing here is edited.</p>
+<div id="letters"></div>
+<h2>Ask the market clerk</h2>{{chat}}
+<h2>Who decides what</h2><ul><li><b>The AI</b> picks one of the moves its stall allows and says it in its own words.</li><li><b>Plain code on each stall's server</b> knows the owner's secret limits and signs the handshake.</li><li><b>Plain code on the square</b> finds the swaps, checks every signature and refuses any move that leaves a stall without what it needs.</li><li>If a line is muddled, the app asks again once. If it is still muddled, a plain sentence is shown and marked "written by the app".</li><li>All eight stalls are samples, not real shops.</li></ul><p><a href="judges">Check it yourself: five live tests</a></p></dialog>
+<dialog id="plan"></dialog>
+<script type="module" src="site.js"></script></body></html>
