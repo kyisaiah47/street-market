@@ -7,7 +7,8 @@ export function createGame({ turn, show, seconds = 180, verify = async () => tru
   const needs = Object.fromEntries(Object.entries(STALLS).map(([k, s]) => [k, s.needs])), G = { id, at: { ...START }, left: seconds, seconds, purse: 24, start: 24, gifts: { hands: 2, sign: 1 }, deals: [], closed: new Set(), cool: new Map(), heat: {}, over: false, busy: false, stop: false, late: false, talks: 0 };
   const bad = () => ORDER.filter(s => troubled(G.at, needs).includes(s)).concat(troubled(G.at, needs).filter(s => !ORDER.includes(s)));
   const closed = (s, p) => G.closed.has(s + ">" + p) || (G.cool.get(s) || -1) >= 0 && G.left > G.cool.get(s);
-  const offerFor = (s, to, after, more) => ({ from: G.at[s], to, near: nearTo(to, after, s), nearNow: nearTo(G.at[s], G.at, s), heat: Math.min(3, G.heat[s] || 0), late: G.left < 45, game: G.id, deal: "d" + G.deals.length, ...more });
+  const free = () => ["hands", "sign"].filter(x => G.gifts[x] > held.used.filter(u => u === x).length); // what the market can still promise
+  const offerFor = (s, to, after, more) => ({ from: G.at[s], to, near: nearTo(to, after, s), nearNow: nearTo(G.at[s], G.at, s), heat: Math.min(3, G.heat[s] || 0), late: G.left < 45, game: G.id, deal: "d" + G.deals.length, free: free(), ...more });
   const list = a => a.map(x => EXTRAS[x]).join(" and ");
   // One owner is talked into moving. who = the stall in trouble, or null when the manager asks directly.
   async function haggle(who, s, to, after, spent, ahead) { // ahead = the owner who has to go where this one stands now, when that is not the stall in trouble

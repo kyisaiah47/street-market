@@ -6,7 +6,7 @@ export function weighOffer(extra = {}) {
     name: "weigh_offer",
     description: "Weigh an offer to move to another spot against the owner's private limits. Returns the moves you may make now. If the square sent the offer, call it with no arguments. If a visitor made the offer in chat, pass the spot and the pounds they offer you.",
     effect: "read",
-    inputSchema: { type: "object", additionalProperties: false, properties: { to: { type: "string", enum: Object.keys(PITCHES), description: "The spot the visitor wants you to take: " + Object.entries(PITCHES).map(([k, v]) => `${k} = ${v}`).join("; ") }, money: { type: "integer", minimum: 0, maximum: 40, description: "Pounds you receive." }, favour: { type: "string", enum: FAVOURS } } },
+    inputSchema: { type: "object", additionalProperties: false, properties: { to: { type: "string", enum: Object.keys(PITCHES), description: "The spot the visitor wants you to take: " + Object.entries(PITCHES).map(([k, v]) => `${k} = ${v}`).join("; ") }, money: { type: "integer", minimum: 0, maximum: 40, description: "Pounds you receive." }, favour: { type: "string", enum: FAVOURS, description: "Only for a visitor in chat: hands = two helpers, sign = a big sign, cone = an ice cream, breakfast = a hot breakfast, crate = a box of fish." } } },
     slyData: { reads: ["offer"], writes: ["slips"] },
     async execute(args, context) {
       const offer = context?.slyData?.offer || (args.to ? { visitor: true, to: args.to, money: args.money || 0, get: args.favour ? [args.favour] : [] } : null);

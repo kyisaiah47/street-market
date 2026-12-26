@@ -20,7 +20,7 @@ export default {
     const me = JSON.parse(env.LIMITS), needs = STALLS[env.STALL].needs, from = Object.hasOwn(PITCHES, b.from) ? b.from : START[env.STALL] || "bm", to = b.to;
     if (!Object.hasOwn(PITCHES, to)) return reply({ error: "There is no such spot." }, 400);
     const works = p => !missing(needs, p).length; // this stall checks the spot itself, it does not take the square's word for it
-    const o = { from, to, works: works(to), worksNow: works(from), money: num(b.money, 0, 60), get: names(b.get), near: names(b.near), nearNow: names(b.nearNow), round: num(b.round || 1, 1, 6), heat: num(b.heat, 0, 3), late: !!b.late, met: !!b.met, spent: num(b.spent, 0, 60), want: num(b.want, 0, 60), last: num(b.last, 0, 60), extra: names([b.extra])[0] };
+    const o = { from, to, works: works(to), worksNow: works(from), money: num(b.money, 0, 60), get: names(b.get), free: Array.isArray(b.free) ? names(b.free) : undefined, near: names(b.near), nearNow: names(b.nearNow), round: num(b.round || 1, 1, 6), heat: num(b.heat, 0, 3), late: !!b.late, met: !!b.met, spent: num(b.spent, 0, 60), want: num(b.want, 0, 60), last: num(b.last, 0, 60), extra: names([b.extra])[0] };
     if (b.opening) return reply(opening(me, o));
     if (b.counter) return reply(answering(me, o));
     const out = weigh(me, o);

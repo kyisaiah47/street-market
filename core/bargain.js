@@ -4,7 +4,7 @@ import { PITCHES } from "./square.js";
 export const EXTRAS = { hands: "two helpers to carry the stall", sign: "a big sign pointing to the stall", cone: "a free ice cream", breakfast: "a hot breakfast", crate: "a box of fish for tonight" };
 const TRADE = 30, walk = p => PITCHES[p]?.walk || 0, near = (me, list) => (list || []).reduce((n, s) => n + (me.near?.[s] || 0), 0);
 /* offer: { from, to, works, worksNow, money, get:[], near:[], nearNow:[], round, heat, late, met, spent }
-   money is what this stall receives. works = the pitch has everything the stall needs. */
+   free = the helpers or sign the market still has (left out: all of them). money is what this stall receives. works = the pitch has everything the stall needs. */
 export function worth(me, o) {
   const place = (p, ok, n) => (ok ? TRADE : 0) + walk(p) * me.perWalk + near(me, n);
   return place(o.to, o.works, o.near) - place(o.from, o.worksNow, o.nearNow) - me.hassle + o.money + (o.get || []).reduce((n, x) => n + (me.wants?.[x] || 0), 0);
@@ -19,7 +19,7 @@ export function weigh(me, o) {
   if (ok && round > 1) moves.push(accept);
   const ask = Math.max(o.money + 1, o.money + Math.max(0, Math.ceil(-w)) + pad);
   if (ask <= 40) moves.push({ id: "money", money: ask, means: `you want £${ask} to move` });
-  for (const x of ["hands", "sign"]) if (me.wants?.[x] && !(o.get || []).includes(x)) {
+  for (const x of ["hands", "sign"]) if (me.wants?.[x] && !(o.get || []).includes(x) && (!o.free || o.free.includes(x))) {
     const m = Math.max(o.money, o.money + Math.ceil(-(w + me.wants[x])));
     if (m === o.money) moves.push({ id: "extra:" + x, extra: x, money: m, means: `you will move for ${m ? `the £${m} plus ` : ""}${EXTRAS[x]}` });
     else if (m < ask) moves.push({ id: "both:" + x, extra: x, money: m, means: `you want £${m} and ${EXTRAS[x]}` });

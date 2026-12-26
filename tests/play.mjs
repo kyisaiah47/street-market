@@ -1,8 +1,8 @@
-// Plays the live square with a real mouse, start to finish, at desktop and phone size in one browser. node tests/play.mjs [win|lose] [desktop|phone|both] [style]
-import { createRequire } from "node:module"; import { mkdirSync, writeFileSync } from "node:fs"; const { chromium } = createRequire("/private/tmp/pw/")("playwright-core");
+// Plays the live square with a real mouse, start to finish, at desktop and phone size in one browser. node tests/play.mjs [win|lose] [desktop|phone|both] [style]   (SAFARI=1 uses Safari's engine)
+import { createRequire } from "node:module"; import { mkdirSync, writeFileSync } from "node:fs"; const { chromium, webkit } = createRequire("/private/tmp/pw/")("playwright-core");
 import { squareUrl as home } from "../scripts/config.mjs"; const squareUrl = process.env.MARKET_URL || home;
 const [, , goal = "win", size = "both", style = "mix"] = process.argv, out = process.env.OUT || "/tmp/sm-shots"; mkdirSync(out, { recursive: true });
-const SIZE = { desktop: { width: 1179, height: 786 }, phone: { width: 390, height: 844 } }, b = await chromium.launch({ channel: "chrome", headless: true, args: ["--use-angle=metal"] }), sleep = ms => new Promise(r => setTimeout(r, ms));
+const SIZE = { desktop: { width: 1179, height: 786 }, phone: { width: 390, height: 844 } }, b = process.env.SAFARI ? await webkit.launch() : await chromium.launch({ channel: "chrome", headless: true, args: ["--use-angle=metal"] }), sleep = ms => new Promise(r => setTimeout(r, ms));
 async function play(name) {
   const c = await b.newContext({ viewport: SIZE[name], deviceScaleFactor: name === "phone" ? 2 : 1, hasTouch: name === "phone" }), p = await c.newPage(), errs = [], log = [], t0 = Date.now(); p.on("pageerror", e => errs.push(e.message)); p.on("console", m => m.type() === "error" && errs.push(m.text().slice(0, 200)));
   let n = 0; const shot = async k => p.screenshot({ path: `${out}/${name}-${goal}-${String(n++).padStart(2, "0")}-${k}.jpg`, type: "jpeg", quality: 82 }).catch(() => {});
