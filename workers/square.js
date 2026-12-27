@@ -5,6 +5,14 @@ const MODELS = MODEL_TABLE;
 const PER_DAY = +DAY_CAP, PER_VISITOR = +VISITOR_CAP, DOLLARS = +CLAUDE_CAP; // about twelve full games a day on the free AI, three per visitor. After that Claude answers, up to CLAUDE_CAP dollars a day, and then nothing does.
 const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "access-control-allow-methods": "GET,POST,OPTIONS", "cache-control": "no-store" };
 const say = (t, status) => new Response(t, { status, headers: { ...cors, "content-type": "text/plain;charset=utf-8" } });
+// The allowance is used up: an ordinary chat answer that asks for the visitor's own key, with status 200. The model name tells the page that no AI wrote it.
+export const SPENT = "allowance-used";
+export function spent(content, stream) {
+  const base = { id: "chatcmpl-" + crypto.randomUUID(), created: Date.now() / 1000 | 0, model: SPENT }, usage = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 }, message = { role: "assistant", content };
+  if (!stream) return Response.json({ ...base, object: "chat.completion", choices: [{ index: 0, message, finish_reason: "stop" }], usage }, { headers: cors });
+  const line = o => `data: ${JSON.stringify({ ...base, object: "chat.completion.chunk", ...o })}\n\n`;
+  return new Response(line({ choices: [{ index: 0, delta: message, finish_reason: null }] }) + line({ choices: [{ index: 0, delta: {}, finish_reason: "stop" }], usage }) + "data: [DONE]\n\n", { headers: { ...cors, "content-type": "text/event-stream" } });
+}
 export class Meter extends DurableObject {
   async today() { const s = this.ctx.storage, day = new Date().toISOString().slice(0, 10); if (await s.get("day") !== day) { await s.deleteAll(); await s.put({ day, all: 0, calls: 0 }); } return s; }
   // Books the estimate before the call, so many calls at once cannot pass the cap together.
@@ -28,7 +36,7 @@ async function chat(req, env) {
   const weighed = messages.at(-1)?.role === "tool" && messages.findLast(x => x.tool_calls)?.tool_calls.some(c => c.function?.name === "website_weigh_offer"); // one weighing per answer: after it, the model must speak
   const cost = (i, o) => (i * m.in + o * m.out) / 1e6, meter = env.METER.get(env.METER.idFromName("all")), guess = cost(raw.length / 3.5, 300);
   const tools = Array.isArray(b.tools) && b.tools.length ? b.tools : null, t = Date.now(), day = new Date(t).toISOString().slice(0, 10); let no = await meter.take(who, guess), c, use, by = b.model;
-  if (no === "visitor") return say("You have used your share of today's free AI. Add your own key in AI model settings to keep going.", 429);
+  if (no === "visitor") return spent("You have used your share of today's free AI. To keep going, add your own AI key: press AI key on the market square, or open AI model settings. Your browser sends it straight to your provider, never to this site.", b.stream);
   if (!no) try {
     const r = await env.AI.run(m.id, { messages, ...(tools ? { tools, tool_choice: weighed ? "none" : "auto" } : {}), max_tokens: 700, temperature: 0.7, ...(m.extra || {}) });
     c = r.choices?.[0]?.message || { content: r.response, tool_calls: r.tool_calls?.map((x, i) => ({ id: x.id || "call_" + i, type: "function", function: { name: x.name, arguments: typeof x.arguments === "string" ? x.arguments : JSON.stringify(x.arguments || {}) } })) };
@@ -36,12 +44,12 @@ async function chat(req, env) {
   } catch (e) { await meter.settle(who, -guess, day); console.log("ai failed", m.id, String(e).slice(0, 300)); }
   if (!c && env.ANTHROPIC_API_KEY) { // the backup: only when the free AI is used up or did not answer. A game costs about a cent here and about 330 units there, so a visitor's share is three games either way.
     const book = most(raw), full = await meter.spend(who, guess, book);
-    if (full === "visitor") return say("You have used your share of today's free AI. Add your own key in AI model settings to keep going.", 429);
+    if (full === "visitor") return spent("You have used your share of today's free AI. To keep going, add your own AI key: press AI key on the market square, or open AI model settings. Your browser sends it straight to your provider, never to this site.", b.stream);
     if (full) no ||= full; else try {
       c = await ask(env.ANTHROPIC_API_KEY, { messages, tools, silent: weighed }); const u = c.usage, usd = paid(u), n = usd * 32000; await meter.change(who, n - guess, usd - book, day); by = CLAUDE; use = { prompt_tokens: u.input_tokens, completion_tokens: u.output_tokens, dollars: usd };
     } catch (e) { await meter.change(who, e.free ? -guess : 0, e.free ? -book : 0, day, e.rest); if (e.rest) no ||= "day"; console.log("backup failed", e.status || "", e.name, String(e.message).slice(0, 200)); }
   }
-  if (!c) return no ? say("Today's free AI allowance for this market is used up. Add your own key in AI model settings, or play the recorded morning.", 429) : say("The AI did not answer. Try again in a moment.", 502);
+  if (!c) return no ? spent("Today's free AI allowance for this market is used up. To keep going, add your own AI key: press AI key on the market square, or open AI model settings. Your browser sends it straight to your provider, never to this site.", b.stream) : say("The AI did not answer. Try again in a moment.", 502);
   const calls = c.tool_calls?.length ? c.tool_calls.map((x, index) => ({ index, id: x.id || "call_" + index, type: "function", function: { name: x.function.name, arguments: x.function.arguments || "{}" } })) : null;
   const id = "chatcmpl-" + crypto.randomUUID(), base = { id, object: "chat.completion.chunk", created: t / 1000 | 0, model: by }, usage = { ...use, total_tokens: (use.prompt_tokens || 0) + (use.completion_tokens || 0), ms: Date.now() - t };
   const message = { role: "assistant", content: c.content || "", ...(calls ? { tool_calls: calls } : {}) }, finish_reason = calls ? "tool_calls" : "stop";

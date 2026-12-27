@@ -30,7 +30,7 @@ Then do it for real: paste your own stallholders' messages, draw your own pitche
 
 If the AI is off, slow or over its limit, the game carries on with recorded real lines or plain lines from the app, and each one says so.
 
-The default model is `google/gemma-4-26b-a4b-it` on Cloudflare Workers AI, inside the free daily allowance: this app stops at 4,000 units a day, about twelve full games. After that a backup, Claude Haiku 5.5 through the Anthropic API, answers instead, with a hard stop at $1 a day (`workers/claude.js`). When both are used up, the labelled lines take over. The message viewer shows every message either way. You can use your own key in the AI settings.
+The default model is `google/gemma-4-26b-a4b-it` on Cloudflare Workers AI, inside the free daily allowance: this app stops at 4,000 units a day, about twelve full games. After that a backup, Claude Haiku 5.5 through the Anthropic API, answers instead, with a hard stop at $1 a day (`workers/claude.js`). When both are used up, the labelled lines take over. The message viewer shows every message either way. **Your own key:** press "Use your own AI key" on the square ("AI key" on a phone). OpenAI, Anthropic, OpenRouter and Otari keys fill in their own address, and any other OpenAI-compatible address can be typed in. The browser sends the key straight to that provider, never to our server. It then runs the clerk, the stalls and the planner.
 
 ## What we measured
 
@@ -44,7 +44,9 @@ The default model is `google/gemma-4-26b-a4b-it` on Cloudflare Workers AI, insid
 | The $1 stop | With the limit set to one cent and 30 requests at once, twice, it stopped below the limit. With a wrong key, the labelled lines took over |
 | Planner against a separate search of all 720 layouts | Same answer 40 times of 40, on new random markets each time you open the check page, solvable or not |
 | Doing nothing | Loses: four stalls cannot open |
-| Tests | 28, run with `npm test` |
+| A visitor's own key | Fake OpenAI, Anthropic and custom-address keys typed into the page went only to that provider. None reached our server (`tests/key.mjs`) |
+| Free AI used up | The site answers in chat with status 200 and asks for the visitor's key. The official site check still passes in that state |
+| Tests | 31, run with `npm test` |
 
 A 390 × 844 browser game opened with five signed handshakes and 15 live replies. An iPhone 17e simulator also reached opening in a WebKit test app. Both used automated moves. No physical phone or real vendor trial.
 
