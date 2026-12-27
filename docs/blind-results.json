@@ -1,0 +1,426 @@
+[
+  {
+    "predicted": [
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "wide",
+        "words": "truck"
+      }
+    ]
+  },
+  {
+    "predicted": [],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": []
+  },
+  {
+    "predicted": [
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "wide",
+        "words": "truck"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "shade"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "shade",
+        "words": "shaded"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "?shade"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "shade",
+        "words": "shade"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "?shade"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "shade",
+        "words": "shade"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "plug",
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "require a 50-amp plug"
+      },
+      {
+        "fact": "wide",
+        "words": "truck"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "plug"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "need access to a 120v outlet"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "plug"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "require two double 10-amp power"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "plug"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "power"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "wide",
+        "words": "6ft by 12ft"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "plug"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "require 1–2 standard 110v outlets"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "plug"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "access to a dedicated 120v power"
+      }
+    ]
+  },
+  {
+    "predicted": [],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": []
+  },
+  {
+    "predicted": [],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": []
+  },
+  {
+    "predicted": [
+      "plug"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "power"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "shade"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "shade",
+        "words": "shade"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "wide",
+        "words": "truck"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "?plug"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": true,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "access to a 30-amp electrical hookup"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "plug"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": true,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "20 amp"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "shade"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": true,
+    "why": [
+      {
+        "fact": "shade",
+        "words": "shaded"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": true,
+    "why": [
+      {
+        "fact": "wide",
+        "words": "trailer"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": true,
+    "why": [
+      {
+        "fact": "wide",
+        "words": "trailer"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "shade"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": true,
+    "why": [
+      {
+        "fact": "shade",
+        "words": "shade"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "wide",
+        "words": "20 ft"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "plug",
+      "shade"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "access to power"
+      },
+      {
+        "fact": "shade",
+        "words": "shade"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "wide",
+        "words": "trailer"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "wide",
+        "words": "room to accommodate both our cart setup as well as room for 1-2 baristas"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "wide",
+        "words": "truck"
+      }
+    ]
+  },
+  {
+    "predicted": [],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": []
+  },
+  {
+    "predicted": [
+      "plug"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "need is a regular power"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "?plug"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "plug",
+        "words": "freezer"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "wide"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "wide",
+        "words": "8 metres"
+      }
+    ]
+  },
+  {
+    "predicted": [
+      "?shade"
+    ],
+    "model": "google/gemma-4-26b-a4b-it",
+    "offline": false,
+    "why": [
+      {
+        "fact": "shade",
+        "words": "shade"
+      }
+    ]
+  }
+]
