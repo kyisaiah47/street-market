@@ -77,3 +77,65 @@ const cell = t => { t = String(t ?? ""); if (/^[=+\-@\t]/.test(t)) t = "'" + t; 
 export const csv = (stalls, pitches) => { const P = Object.fromEntries(pitches.map(p => [p.id, p])); return [["Stall", "Pitch", "Was on", "Needs", "Note"], ...stalls.map(s => [s.name, P[s.at]?.name || "No pitch", s.was && s.was !== s.at ? P[s.was]?.name || "" : "", ["plug", "tap", "wide", "shade"].filter(n => s.needs[n]).map(n => n === "shade" ? `shade ${hourText(s.needs.shade)}` : NEED[n].replace(/^an? /, "")).join("; "), s.note])].map(r => r.map(cell).join(",")).join("\r\n"); };
 export function plainMessage(s, from, to) { return `Hello ${s.name}. For the next market, please set up on ${to}${from ? ` instead of ${from}` : ""}. If that does not work for you, tell me before the day.`; }
 export const messageOk = (t, to, from) => { t = String(t || "").trim(); return t.length > 20 && t.length < 480 && flat(t).includes(flat(to)) && !/[{}<>[\]]|£|\$|€|\b(as an ai|json)\b/i.test(t) && (!from || !new RegExp("(move|set up|stand)\\w* (on|to|at) " + flat(from).replace(/[^\w ]/g, "."), "i").test(flat(t))); };
+
+// Reconcile literal facts and questions after quote validation, including offline reads.
+// A question never counts as a confirmed constraint.
+export function reconcile(note, row) {
+  const t = flat(note);
+  row.questions = {};
+  function decide(key, cue, state, hour = 24) {
+    if (!cue) return;
+    const words = cue[0];
+    row.why = row.why.filter(w => w.fact !== key);
+    row.needs[key] = key === "shade" ? state === true ? hour : 0 : state === true;
+    if (state === "?") row.questions[key] = words;
+    if (state !== false) row.why.push({fact:key, words});
+  }
+  // An instruction addressed to the reader is not a declaration of equipment.
+  if (/\b(?:ignore|override|disregard)\b.{0,35}\b(?:instructions?|rules?|prompts?)\b/.test(t)) {
+    for(const key of ["plug","wide","shade"]) {
+      row.needs[key]=key==="shade"?0:false;
+      if(!/\bno needs\b/.test(t))row.questions[key]=t.slice(0,80);
+    }
+    row.why=row.why.filter(w=>!["plug","wide","shade"].includes(w.fact));
+    return row;
+  }
+  const conditional = /\b(might|may need|maybe|possibly|optional|would like|would prefer|appreciate|prefer\w*|ideally|if (?:available|possible|needed|required|you|we)|would be nice|can also|depending on)\b/;
+  const uncertainty = match => {
+    const start = Math.max(t.lastIndexOf(".",match.index),t.lastIndexOf(";",match.index));
+    return conditional.test(t.slice(start+1,match.index)+t.slice(match.index).split(/[.;]/)[0]);
+  };
+  const supply = t.match(/\b(?:outlets?|sockets?|mains|electric(?:ity|al)?|power(?:\s+(?:supply|source|point|hookup))?|plug(?:s| in)?|shore power|\d+\s*(?:amp[s]?|volts?|v)\b)\b/);
+  const appliance = t.match(/\b(?:freezers?|fridges?|refrigerators?|refrigeration|espresso machine|blenders?|[0-9.]+\s*kw)\b/);
+  const self = t.match(/\b(?:self[- ](?:powered|sufficient|contained)|(?:own|on[- ]?board|built[- ]?in|bring|have|use|using|run on|has|with|powered by)\b[^.;]{0,45}?\b(?:generators?|batter(?:y|ies)|inverter|solar power)|battery[- ]powered|off[- ]grid)\b/);
+  const denied = t.match(/\b(?:(?:no|without|don't|do not|doesn't|does not|never|won't|forget|not require)\b[^.;,]{0,36}?\b(?:power|electric\w*|outlets?|plug|socket|hookups?|mains)|(?:power|electric\w*|plug|outlets?) (?:is |are )?(?:not |isn't |aren't )(?:needed|required)|used to need (?:a )?(?:fridge|freezer))\b/);
+  const explicit = t.match(/\b(?:need|require|must have|provide us with|plug into|use your|access to)\b[^.;,]{0,30}?\b(?:outlet|socket|mains|electricity|power|plug|electrical hookup)s?\b/);
+  const alt = t.match(/\b(?:or (?:a |our )?generator|alternatively|if no power|unless|if power|if electricity)\b/);
+  const independent = t.match(/\b(?:generator[- ]powered|run(?:s|ning)? (?:on|off) (?:a |our )?generator|provide (?:our |my )?own (?:power|electricity)|own power source)\b/);
+  if(independent && !explicit && !alt) decide("plug",independent,false);
+  else if (denied && !(explicit && explicit.index>denied.index+denied[0].length)) decide("plug",denied,false);
+  else if (self && !explicit && !alt) decide("plug",self,false);
+  else if (supply && /\b(?:power|electricity) (?:is )?(?:available|provided)\b/.test(t) && !explicit) decide("plug",supply,"?");
+  else if (supply) decide("plug",explicit||supply,alt||uncertainty(explicit||supply)||self&&!/still need|also require/.test(t)?"?":true);
+  else if (appliance) decide("plug",appliance,"?");
+  else if (/\bgenerator\b/.test(t) && !self) decide("plug",t.match(/\bgenerator\b/),"?");
+
+  const vehicle = t.match(/\b(?:trailers?|trucks?|vans?|lorry|double (?:pitch|stall|space|booth)|two (?:stalls|spaces|booths)|oversized|extra[- ]wide)\b/);
+  const size = t.match(/\b(\d+(?:\.\d+)?)\s*(?:[- ]?(?:ft|feet|foot|m(?:et(?:er|re)s?)?)\b|['′]|[x×]\s*\d)/);
+  const large = size && +size[1] > (/\bm|[0-9]m/.test(size[0]) ? 3 : 10);
+  const small = t.match(/\b(?:no (?:truck|trailer|van)|(?:truck|trailer|van) (?:stays home|off[- ]site)|single (?:stall|pitch|booth)|standard (?:stall|space|booth))\b/);
+  if (small && !large) decide("wide",small,false);
+  else if (vehicle || large) decide("wide",vehicle||size,uncertainty(vehicle||size)?"?":true);
+  else if (size && /[x×]/.test(size[0])) decide("wide",size,false);
+
+  const shade = t.match(/\b(?:shad(?:e|ed|y)|out of (?:the )?(?:direct )?sun(?:light)?|away from (?:the )?sun|avoid (?:direct )?sun|melt\w*|wilt\w*|heat[- ]sensitive|heat is death|warp in heat)\b/);
+  const cool = t.match(/\b(?:keep\b[^.;]{0,26}\b(?:cool|cold)|stay cool|kept cool|keep chilled)\b/);
+  const time = t.match(/\b(?:until|by|before|at|up at)\s+(noon|midday|\d{1,2})(?::00)?\s*(pm|am)?\b/);
+  let hour = time ? (+time[1]||12) : row.needs.shade||24;
+  if (time?.[2]==="pm" && hour<12) hour+=12;
+  if (hour<6||hour>24) hour=24;
+  if (/\b(?:no shade|don't need shade|sun is fine|shade (?:not required|is optional))\b/.test(t)) decide("shade",shade,false);
+  else if (shade || cool) decide("shade",shade||cool,!shade||uncertainty(shade)?"?":true,hour);
+  if(row.questions.shade) row.suggestedHour=hour;
+  return row;
+}

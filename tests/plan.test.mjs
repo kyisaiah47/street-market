@@ -26,3 +26,20 @@ test("DeWitt excludes tree and lane, protects seasonal stall and handles outage"
  pitches.forEach(p=>p.plug=false);const outage=run();assert.ok(!outage.at.d1);assert.ok(outage.problems.length);
  assert.ok(!Object.values(outage.at).some(id=>["16","lane"].includes(id)));
 });
+import {reconcile} from "../core/plan.js";
+test("separate unknown utilities from confirmed needs",()=>{
+ const read=note=>reconcile(note,wordSearch([{name:"A",note}]).A);
+ for(const note of ["two freezers","Our fridge is coming"]) assert.ok(read(note).questions.plug);
+ for(const note of ["We have our own generator for the freezer","Gas only, no power needed","battery powered blender"]) {
+  assert.ok(!read(note).needs.plug,note);assert.ok(!read(note).questions.plug,note);
+ }
+ assert.ok(read("An outlet for the fridge please").needs.plug);
+ assert.ok(read("Power if possible").questions.plug);
+ assert.ok(read("We use our own generator but still need an outlet").needs.plug);
+ assert.ok(read("Double stall").needs.wide);
+ assert.ok(read("Trailer with its own battery").needs.wide);
+ assert.ok(!read("10x10 booth").needs.wide);
+ assert.equal(read("Need shade until 2 pm").needs.shade,14);
+ const egg=read("Keep the eggs cool until noon");assert.equal(egg.suggestedHour,12);assert.ok(egg.questions.shade);
+ assert.equal(read("No shade needed").needs.shade,0);
+});
