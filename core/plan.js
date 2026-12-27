@@ -19,9 +19,10 @@ export function assign(cost) {
   const at = Array(n); for (let j = 1; j <= m; j++) if (p[j]) at[p[j] - 1] = j - 1; return { at, total: at.reduce((s, j, i) => s + cost[i][j], 0) };
 }
 const MISS = 1000, APART = 1000, STAY = 1000, NONE = 50000, BAN = 1e8;
-export function solve(stalls, pitches, { ms = 1500 } = {}) {
+export function solve(stalls, pitches, { ms = 1500, fixedPower = false } = {}) {
   if (!stalls.length) return { at: {}, moves: [], problems: [], best: true };
-  const close = neighbours(pitches), cols = [...pitches, ...stalls.map(() => null)], base = stalls.map(s => cols.map(p => !p ? NONE : lacks(s, p).length * MISS + (s.at && s.at !== p.id ? 1 + (s.stay ? STAY : 0) : 0)));
+  pitches = pitches.filter(p=>!p.closed);
+  const close = neighbours(pitches), cols = [...pitches, ...stalls.map(() => null)], base = stalls.map(s => cols.map(p => !p ? NONE : fixedPower && ((s.needs.plug && !p.plug) || (s.stay && s.at && p.id !== s.at)) ? BAN : lacks(s, p).length * MISS + (s.at && s.at !== p.id ? 1 + (s.stay ? STAY : 0) : 0)));
   const pairs = []; stalls.forEach((a, i) => stalls.forEach((b, j) => { if (i < j && ((a.apart || []).includes(b.id) || (b.apart || []).includes(a.id))) pairs.push([i, j]); }));
   const clash = at => pairs.filter(([i, j]) => cols[at[i]] && cols[at[j]] && close(cols[at[i]], cols[at[j]]));
   // Best first: solve without the "keep apart" wishes. When a pair ends up side by side, split into three cases that never overlap: the first may not stand there; it does and the second may not; or both do, and that counts as a problem.

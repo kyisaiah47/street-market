@@ -1,5 +1,7 @@
 # Street Market
 
+[Try the DeWitt map and inspect our test misses](docs/evidence.md) · [Reuse the signed deal kit](kit)
+
 [Watch the 78-second demo on YouTube](https://youtu.be/o64QhjUgOGY) · [Devpost entry](https://devpost.com/software/curbplan)
 
 A market square, minutes before the opening bell. Stalls stand in the wrong places. Drag one onto someone else's spot and the owner argues back: every stall is its own website with its own AI agent, and you have to make it a deal it will take.
@@ -33,7 +35,7 @@ The default model is `google/gemma-4-26b-a4b-it` on Cloudflare Workers AI, insid
 ## What we measured
 | Check | Result |
 | --- | --- |
-| Messy notes read fully right | 23 of 24 (a second model got 21). The notes are ours, so this is a small test |
+| Messy notes read fully right | 22 of 24 on the revised prompt. The notes are ours, so this is a small test |
 | One full game with live AI | 21 AI lines, none written by the app. One muddled line was caught and asked again |
 | Two full games on the backup AI alone | Both won, at desktop and phone size: 22 and 24 live AI lines, one labelled app line, about one cent a game |
 | The $1 stop | With the limit set to one cent and 30 requests at once, twice, it stopped below the limit. With a wrong key, the labelled lines took over |
@@ -41,10 +43,10 @@ The default model is `google/gemma-4-26b-a4b-it` on Cloudflare Workers AI, insid
 | Doing nothing | Loses: four stalls cannot open |
 | Tests | 28, run with `npm test` |
 
-No real phone has been tested yet: phone checks used a phone-sized browser window. Safari's engine was checked for the first swap and the planner.
+A 390 × 844 browser game opened with five signed handshakes and 15 live replies. An iPhone 17e simulator also reached opening in a WebKit test app. Both used automated moves. No physical phone or real vendor trial.
 
 ## What is made up
-The eight stalls, their owners and the sample notes are invented. No real market has used this yet. A stall trusts what the square tells it about its neighbours. Its secret numbers are never sent, but anyone who tries every price can find the lowest one it takes. The planner knows only what you tell it: it does not know power limits, fire lanes, food rules or your council's rules.
+The eight stalls, their owners and the sample notes are invented. No real market has used this yet. A stall trusts what the square tells it about its neighbours. Its secret numbers are never sent, but anyone who tries every price can find the lowest one it takes. The planner knows only what you tell it: it does not know power loads, lane widths, food rules or your council's rules.
 
 ## Run it
 Needs Node 22 or newer and a copy of the official kit.

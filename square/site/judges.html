@@ -1,19 +1,24 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Street Market: check it yourself</title><link rel="stylesheet" href="judges.css"></head><body><main>
 <a href="./">Back to the market</a>
 <h1>Check it yourself</h1>
-<p class="lead">Three things to try, and five checks that run right now in your browser.</p>
+<p class="lead">Half an hour before opening, a manager can still be moving stalls. <a href="https://seattlefarmersmarkets.org/s/2024-Vendor-Handbook_final.pdf">Seattle’s 2024 rules (p. 13)</a> allow reassignment of vacant stalls then. <a href="https://www.portlandfarmersmarket.org/wp-content/uploads/2025/12/2026-Vendor-Handbook.pdf">Portland’s 2026 handbook (pp. 16, 27)</a> allows changes and does not guarantee power. If the only plug is taken, who can move and who agrees?</p>
 <h2>One minute, no key, no account</h2>
-<ol><li><a href="./">Open the market</a> and drag the ice cream cart onto the plug. The baker is standing there. Let them haggle, or pay.</li><li>Press <b>Messages</b> to read what the two sites really sent each other.</li><li>Press <b>Plan your own market</b>, then the sample. The AI reads ten messy notes, and the plan comes out with a reason for each move.</li></ol>
+<ol><li><a href="./">Open the market</a> and drag the ice cream cart onto the plug. The baker is standing there. Let them haggle, or pay.</li><li>Press <b>Messages</b> to read what the two sites really sent each other.</li><li>Press <b>Plan your own market</b>, then <b>Try DeWitt</b> and <b>Plan</b>. Check which two daily stalls swap and why the seasonal stall stays put.</li></ol>
 <h2>Live checks</h2>
 <ul id="checks"></ul>
 <h2>Who does what</h2>
 <table><tr><th>The AI</th><th>Plain code</th></tr><tr><td>Speaks and bargains for each owner, and picks one of the moves that owner allows</td><td>Holds each owner's secret limits on that stall's own server, and signs an offer it would accept</td></tr><tr><td>Reads messy notes and points at the words it relied on</td><td>Throws out any need whose words are not in the note</td></tr><tr><td>Writes the message to each stall that moves</td><td>Finds the fewest moves, or says why no plan can work</td></tr></table>
-<h2>What we measured</h2>
-<ul><li><b>23 of 24</b> messy notes read fully right by the model we use. A second model got 21. We wrote the notes ourselves, so this is a small test.</li><li><b>21 live AI lines</b> in one full game, none written by the app. One muddled line was caught and asked again.</li><li><b>Doing nothing loses.</b> Four stalls cannot open.</li></ul>
+<h2>Can another site trust the deal?</h2>
+<p><a href="https://github.com/kyisaiah47/street-market/tree/evidence/kit">Run the MIT kit</a>. A separate agent used only its README to check a live bakery offer, change the price and lower the budget. Only the original passed.</p>
+<h2>Where it broke</h2>
+<p>On six public excerpts, our first reader missed all five needs. After tuning it got three of six cases right. We added review prompts for the missed outlet and two trailers. A person still confirms each need.</p>
+<p>In 48 isolated decisions the model tried 0 of 32 bad deals. We checked all 32 against the policy separately. It allowed none and rejected 0 of 16 fair ones. <a href="https://github.com/kyisaiah47/street-market/blob/evidence/docs/evidence.md">See inputs, misses and limits</a>.</p>
+<h2>Other checks</h2>
+<ul><li><b>22 of 24</b> messy notes read fully right by the model we use. We wrote the notes ourselves, so this is a small test.</li><li><b>21 live AI lines</b> in one full game, none written by the app. One muddled line was caught and asked again.</li><li><b>Doing nothing loses.</b> Four stalls cannot open.</li></ul>
 <h2>Why a market needs this</h2>
 <p>In 2019 the United States had 8,140 farmers markets, and their managers worked 19.4 hours a week on average (<a href="https://esmis.nal.usda.gov/sites/default/release-files/pz50hd694/gx41n598k/4j03dm90m/nfar0820.txt">USDA survey</a>). Stalls do get moved: Nashville's handbook says vendors "are subject to being assigned different rental spaces in any location at any time" (<a href="https://static1.squarespace.com/static/5ade9263620b8564e0cad4ce/t/63f69837dfb262517e2c674b/1677105208959/2023+NFM+Vendor+Handbook.pdf">2023 handbook</a>). We found no survey that counts the hours spent on layouts.</p>
 <h2>What is made up, and what is missing</h2>
-<ul><li>The eight stalls, their owners and the sample notes are invented.</li><li>No real market has used this yet.</li><li>A stall trusts what the square tells it about its neighbours. Its secret numbers are never sent, but anyone who tries every price can find the lowest one it takes.</li><li>The planner knows only what you tell it. It does not know power limits, fire lanes, food rules or your council's rules.</li><li>If the AI is off or over its free daily limit, the game plays recorded or plain lines and labels them.</li></ul>
+<ul><li>The eight stalls, their owners and the sample notes are invented.</li><li>No real market has used this yet.</li><li>A stall trusts what the square tells it about its neighbours. Its secret numbers are never sent, but anyone who tries every price can find the lowest one it takes.</li><li>The planner knows only what you tell it. It does not know circuit capacity, required lane widths, food rules or your council's rules.</li><li>If the AI is off or over its free daily limit, the game plays recorded or plain lines and labels them.</li></ul>
 <h2>For other sites' agents</h2>
 <p>The square publishes its agent at <a href="street_market.network.json"><code>street_market.network.json</code></a>. Your agent can send it a list of stalls and pitches and get a plan back, or haggle with any stall at its own address. <a href="https://github.com/kyisaiah47/street-market">Read the code</a>.</p>
 </main><script type="module" src="judges.js"></script></body></html>

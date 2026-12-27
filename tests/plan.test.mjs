@@ -18,3 +18,11 @@ test("sheet and messages are safe", () => { assert.match(csv([{ ...S("a", {}, "1
 
 test("the closest plan is really the closest when none works", () => { const r = rng(11), N = 5, all = []; const go = at => { if (at.length === N) return all.push(at); for (let j = 0; j < N; j++) if (!at.includes(j)) go([...at, j]); }; go([]); for (let k = 0; k < 200; k++) { const p = Array.from({ length: N }, (_, i) => P(String(i), i % 3 * 3, i > 2 ? 3 : 0, { plug: r() < .4, tap: r() < .4, wide: false, shade: 0 })), s = p.map((q, i) => S("s" + i, { plug: r() < .5, tap: r() < .3 }, String(i), { stay: r() < .2, apart: r() < .6 ? ["s" + (i + 1 + (r() * 4 | 0)) % N] : [] })), near = neighbours(p), cost = at => s.reduce((c, x, i) => c + lacks(x, p[at[i]]).length * 1000 + (at[i] !== i ? 1 + (x.stay ? 1000 : 0) : 0), 0) + s.flatMap((a, i) => s.slice(i + 1).filter(b => (a.apart.includes(b.id) || b.apart.includes(a.id)) && near(p[at[i]], p[at[+b.id.slice(1)]]))).length * 1000, x = solve(s, p); assert(x.best); assert.equal(cost(s.map(q => +x.at[q.id])), Math.min(...all.map(cost))); } });
 test("word search when the AI is off", () => { const l = [["A", "Bringing gas, no plug needed"], ["B", "we don't need power, no water either"], ["C", "keep us out the sun, and we need a plug"], ["Knit Wits", "flowers wilt!!"], ["E", "not next to Knit Wits"]].map(([name, note]) => ({ name, note })), g = wordSearch(l); assert.equal(g.A.needs.plug, false); assert.equal(g.B.needs.plug, false); assert(g.C.needs.plug && g.C.needs.shade && g["Knit Wits"].needs.shade); assert.deepEqual(g.E.apart, ["Knit Wits"]); assert.equal(readList("Hi all, see below\nBig Bao: van").list.length, 1); });
+import {example} from "../core/dewitt.js";
+test("DeWitt excludes tree and lane, protects seasonal stall and handles outage",()=>{
+ const {stalls,pitches,now}=example(); stalls.forEach(s=>s.at=now[s.id]);
+ const run=()=>solve(stalls,pitches,{fixedPower:true}), r=run();
+ assert.equal(r.moves.length,2);assert.equal(r.at.d0,"19");assert.equal(r.at.d1,"20");assert.equal(r.problems.length,0);
+ pitches.forEach(p=>p.plug=false);const outage=run();assert.ok(!outage.at.d1);assert.ok(outage.problems.length);
+ assert.ok(!Object.values(outage.at).some(id=>["16","lane"].includes(id)));
+});

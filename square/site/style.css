@@ -45,3 +45,14 @@ header,#clock,#till{transition:opacity .2s}body:has(.sheet.up:not([hidden])) :is
 @media print{#plan .top nav,#side select{-webkit-appearance:none;border:0}#plan nav,#plan .seg{display:none}#plan[open]{display:block;height:auto;overflow:visible}#work{display:block}#stage{display:block;height:auto;margin:0 0 8mm}#ground{width:100%!important;height:auto!important;aspect-ratio:var(--r);box-shadow:none;--s:calc(var(--k)*100cqw)!important}#stage{container-type:inline-size}#side{position:static;clear:both}#side{overflow:visible;padding:0;background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 #end .row{position:sticky;bottom:-20px;margin:14px -22px -20px;padding:12px 22px 16px;background:#fbf5e6;border-top:1px solid #ddd0b4}@media(max-width:700px){#end .row{bottom:-16px;margin:12px -14px -16px;padding:10px 14px 12px}#end .go{flex:1 1 auto;padding:11px 10px;font-size:14px;min-height:46px}#end .go[data-e=again]{flex-basis:100%}#end{max-height:56dvh}}
 dialog a{color:#14233f;text-decoration-color:#d8323c}#letters{margin-bottom:26px}
+/* Keep labels clear of iOS status icons and home indicator. */
+@media(max-width:700px){
+ header,#clock,#till,#note{margin-top:env(safe-area-inset-top,0px)}
+ #tools,#day,#tip{margin-bottom:env(safe-area-inset-bottom,0px)}
+ #plan{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:700px){
+ .sheet.up{top:calc(10px + env(safe-area-inset-top))}
+ .sheet{max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ .sheet:not(.up){bottom:calc(16px + env(safe-area-inset-bottom))}
+}
