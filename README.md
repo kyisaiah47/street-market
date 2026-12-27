@@ -2,7 +2,7 @@
 
 [Try the DeWitt map and inspect our test misses](docs/evidence.md) · [Reuse the signed deal kit](kit)
 
-[Watch the 78-second demo on YouTube](https://youtu.be/o64QhjUgOGY) · [Devpost entry](https://devpost.com/software/curbplan)
+[Watch the 78-second demo on YouTube](https://youtu.be/a0ikPuLFdc8) · [Devpost entry](https://devpost.com/software/curbplan)
 
 A market square, minutes before the opening bell. Stalls stand in the wrong places. Drag one onto someone else's spot and the owner argues back: every stall is its own website with its own AI agent, and you have to make it a deal it will take.
 
