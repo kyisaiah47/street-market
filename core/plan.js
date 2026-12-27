@@ -110,8 +110,8 @@ export function reconcile(note, row) {
   const self = t.match(/\b(?:self[- ](?:powered|sufficient|contained)|(?:own|on[- ]?board|built[- ]?in|bring|have|use|using|run on|has|with|powered by)\b[^.;]{0,45}?\b(?:generators?|batter(?:y|ies)|inverter|solar power)|battery[- ]powered|off[- ]grid)\b/);
   const denied = t.match(/\b(?:(?:no|without|don't|do not|doesn't|does not|never|won't|forget|not require)\b[^.;,]{0,36}?\b(?:power|electric\w*|outlets?|plug|socket|hookups?|mains)|(?:power|electric\w*|plug|outlets?) (?:is |are )?(?:not |isn't |aren't )(?:needed|required)|used to need (?:a )?(?:fridge|freezer))\b/);
   const explicit = t.match(/\b(?:need|require|must have|provide us with|plug into|use your|access to)\b[^.;,]{0,30}?\b(?:outlet|socket|mains|electricity|power|plug|electrical hookup)s?\b/);
-  const alt = t.match(/\b(?:or (?:a |our )?generator|alternatively|if no power|unless|if power|if electricity)\b/);
-  const independent = t.match(/\b(?:generator[- ]powered|run(?:s|ning)? (?:on|off) (?:a |our )?generator|provide (?:our |my )?own (?:power|electricity)|own power source)\b/);
+  const alt = t.match(/\b(?:if (?:there|an? |the venue)|or (?:a |our )?generator|alternatively|if no power|unless|if power|if electricity)\b/);
+  const independent = t.match(/\b(?:generator[- ]powered|run(?:s|ning)? (?:on|off) (?:a |our )?generator|(?:provide|bring|supply|have|use|generate) (?:our |my |their |its )?own (?:power|electricity)|own power source)\b/);
   if(independent && !explicit && !alt) decide("plug",independent,false);
   else if (denied && !(explicit && explicit.index>denied.index+denied[0].length)) decide("plug",denied,false);
   else if (self && !explicit && !alt) decide("plug",self,false);
@@ -124,7 +124,11 @@ export function reconcile(note, row) {
   const size = t.match(/\b(\d+(?:\.\d+)?)\s*(?:[- ]?(?:ft|feet|foot|m(?:et(?:er|re)s?)?)\b|['′]|[x×]\s*\d)/);
   const large = size && +size[1] > (/\bm|[0-9]m/.test(size[0]) ? 3 : 10);
   const small = t.match(/\b(?:no (?:truck|trailer|van)|(?:truck|trailer|van) (?:stays home|off[- ]site)|single (?:stall|pitch|booth)|standard (?:stall|space|booth))\b/);
-  if (small && !large) decide("wide",small,false);
+  const unclearSpace=t.match(/\b(?:enough (?:room|space)|room for|space for|ample (?:room|space)|setup space|extra room)\b/);
+  const dims=t.match(/\b(\d+(?:\.\d+)?)\s*(?:feet|ft|foot|['′])?\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)\s*(?:feet|ft|foot|['′])/);
+  if (!vehicle && dims && +dims[1]<=10 && +dims[2]>10) decide("wide",dims,"?");
+  else if (!vehicle && !size && unclearSpace) decide("wide",unclearSpace,"?");
+  else if (small && !large) decide("wide",small,false);
   else if (vehicle || large) decide("wide",vehicle||size,uncertainty(vehicle||size)?"?":true);
   else if (size && /[x×]/.test(size[0])) decide("wide",size,false);
 
@@ -134,8 +138,11 @@ export function reconcile(note, row) {
   let hour = time ? (+time[1]||12) : row.needs.shade||24;
   if (time?.[2]==="pm" && hour<12) hour+=12;
   if (hour<6||hour>24) hour=24;
-  if (/\b(?:no shade|don't need shade|sun is fine|shade (?:not required|is optional))\b/.test(t)) decide("shade",shade,false);
-  else if (shade || cool) decide("shade",shade||cool,!shade||uncertainty(shade)?"?":true,hour);
+  const ownCover=t.match(/\b(?:provide|bring|supply)\b[^.;]{0,38}\b(?:shade|covering|canopy)\b/);
+  const seasonal=/\b(?:summer|winter|seasonal|shade or|or shade|or a tent|or a canopy)\b/.test(t);
+  if (shade && ownCover && !/\b(?:need|require|please provide)\b/.test(t)) decide("shade",shade,false);
+  else if (/\b(?:no shade|don't need shade|sun is fine|shade (?:not required|is optional))\b/.test(t)) decide("shade",shade,false);
+  else if (shade || cool) decide("shade",shade||cool,!shade||seasonal||uncertainty(shade)?"?":true,hour);
   if(row.questions.shade) row.suggestedHour=hour;
   return row;
 }

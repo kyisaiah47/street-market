@@ -33,6 +33,9 @@ If the AI is off, slow or over its limit, the game carries on with recorded real
 The default model is `google/gemma-4-26b-a4b-it` on Cloudflare Workers AI, inside the free daily allowance: this app stops at 4,000 units a day, about twelve full games. After that a backup, Claude Haiku 5.5 through the Anthropic API, answers instead, with a hard stop at $1 a day (`workers/claude.js`). When both are used up, the labelled lines take over. The message viewer shows every message either way. You can use your own key in the AI settings.
 
 ## What we measured
+
+[Independent note labels, one pass and every error](docs/reader.md). The reader underlines evidence and asks the manager about uncertain power, space or shade before planning. The tested version matched 27/34 public excerpts, missed 0/21 definite needs and added 6. Six reads used the offline fallback. Later rule changes have no new blind score.
+
 | Check | Result |
 | --- | --- |
 | Messy notes read fully right | 22 of 24 on the revised prompt. The notes are ours, so this is a small test |

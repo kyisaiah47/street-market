@@ -1,5 +1,7 @@
 # Can the market say no?
 
+[Fresh reader test and all seven errors](reader.md) · 27/34 complete matches, 0 of 21 definite needs missed, 6 extra needs. The older tests below remain for comparison.
+
 [Seattle’s 2024 handbook, p. 13](https://seattlefarmersmarkets.org/s/2024-Vendor-Handbook_final.pdf) permits reassignment of unoccupied stalls 30 minutes before opening. [Portland’s 2026 rules, pp. 16 and 27](https://www.portlandfarmersmarket.org/wp-content/uploads/2025/12/2026-Vendor-Handbook.pdf) allow stall changes and make power conditional. Neither source says how often this happens.
 
 ## A map you can test

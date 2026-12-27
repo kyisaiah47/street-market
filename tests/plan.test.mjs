@@ -43,3 +43,12 @@ test("separate unknown utilities from confirmed needs",()=>{
  const egg=read("Keep the eggs cool until noon");assert.equal(egg.suggestedHour,12);assert.ok(egg.questions.shade);
  assert.equal(read("No shade needed").needs.shade,0);
 });
+test("confirm alternatives and distinguish self-supply",()=>{
+ const read=note=>reconcile(note,{needs:{plug:true,wide:true,shade:24},why:[]});
+ assert.equal(read("We supply our own electricity").needs.plug,false);
+ assert.ok(read("If there is an outlet we can connect").questions.plug);
+ assert.ok(read("Space for two staff").questions.wide);
+ assert.ok(read("8 ft by 15 ft").questions.wide);
+ assert.ok(read("Shade or a canopy please").questions.shade);
+ assert.equal(read("We bring a shade canopy").needs.shade,0);
+});
